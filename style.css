@@ -1,0 +1,59 @@
+:root{--ink:#1d2540;--soft:#5b6480;--desk:#dfe5ee;--paper:#fff;--line:#c6cede;--mark:#ffe14d;--link:#2443b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 1rem/1.7 "IBM Plex Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1080px;margin:0 auto;padding-inline:20px}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:18px}
+.brand{font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:20px}
+nav a{color:var(--ink);text-decoration:none;padding:6px 0}
+nav a[aria-current]{font-weight:700;box-shadow:inset 0 -.55em var(--mark)}
+a{color:var(--link)}
+h1{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.25;letter-spacing:-.03em;margin:36px 0 14px;max-width:18em}
+h2{font-size:1.25rem;line-height:1.4;margin:40px 0 8px}
+h3{font-size:1.05rem;margin:0 0 10px}
+.lead{font-size:1.1rem;max-width:36em;margin:0 0 28px}
+article{max-width:42em;padding-bottom:40px}
+article ul{padding-left:1.2em}article li{margin:6px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start}
+.picks{display:grid;gap:8px;margin:8px 0 12px}
+.picks>div{display:flex;flex-wrap:wrap;gap:6px}
+.picks button{border:1px solid var(--ink);background:none;padding:7px 14px;border-radius:4px}
+.picks button[aria-pressed=true]{background:var(--ink);color:#fff}
+.note{font-size:.93rem;color:var(--soft);margin:0 0 16px;max-width:42em}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:right;padding:9px 8px;font-weight:400;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+thead th{font-size:.87rem;color:var(--soft);border-bottom:2px solid var(--ink)}
+.won{font-weight:700;white-space:nowrap}.loc,.diff{color:var(--soft);white-space:nowrap}
+tbody button{border:0;background:none;padding:2px 0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+tr.kr>*{background:var(--mark)}tr.kr .loc,tr.kr .diff{color:var(--ink)}
+tr.on>*{box-shadow:inset 0 2px var(--ink),inset 0 -2px var(--ink)}
+.q{font-size:.8rem;color:var(--soft);white-space:nowrap}
+.js .plan:not(.show),.js .note:not(.show){display:none}
+/* 영수증: 이 사이트에서 하나뿐인 장식. 아래쪽을 뜯어낸 종이 모양으로 */
+.receipt,.paper{background:var(--paper);--t:8px;padding:26px 24px 34px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--t)),95% 100%,90% calc(100% - var(--t)),85% 100%,80% calc(100% - var(--t)),75% 100%,70% calc(100% - var(--t)),65% 100%,60% calc(100% - var(--t)),55% 100%,50% calc(100% - var(--t)),45% 100%,40% calc(100% - var(--t)),35% 100%,30% calc(100% - var(--t)),25% 100%,20% calc(100% - var(--t)),15% 100%,10% calc(100% - var(--t)),5% 100%,0 calc(100% - var(--t)))}
+.receipt{position:sticky;top:20px}
+.receipt h2{margin:0 0 2px}.receipt p{margin:0;color:var(--soft);font-size:.9rem}
+.receipt dl{display:grid;grid-template-columns:auto auto;gap:8px 12px;margin:18px 0;padding:16px 0;border-block:2px dashed var(--line)}
+.receipt dd{margin:0;text-align:right}
+.receipt .sum{font-size:2.1rem;line-height:1.2;font-weight:700;color:var(--ink);text-align:right;letter-spacing:-.02em;margin-bottom:12px}
+.paper{margin-bottom:12px}.paper p{color:var(--soft);font-size:.93rem;margin:16px 0 0}
+.home td:nth-child(2){font-weight:700}.home td:last-child{color:var(--soft)}
+.official{margin:0 0 24px}.official h2{margin:0 0 4px;font-size:1.05rem}.official ul{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;padding:0;margin:0}.official p{margin:2px 0 0;color:var(--soft);font-size:.93rem}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:.9rem;color:var(--soft)}footer p{margin:4px 0;max-width:46em}
+@media(max-width:820px){
+ .cols{display:flex;flex-direction:column;gap:20px}.cols>*{width:100%}
+ .receipt{position:static;order:-1}
+ .receipt .sum{font-size:1.8rem}
+}
+@media(max-width:560px){
+ th,td{padding:9px 4px}
+ .plan .loc{display:none}
+ .home,.home tbody,.home tr{display:block}.home thead{display:none}
+ .home tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .home th,.home td{display:flex;justify-content:space-between;border:0;padding:2px 0}
+ .home td:nth-child(2)::before{content:"한국"}.home td:nth-child(3)::before{content:"가장 싼 나라"}.home td:nth-child(4)::before{content:"기준"}
+ .home td::before{font-weight:400;color:var(--soft)}
+}
